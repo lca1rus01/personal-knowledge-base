@@ -1,0 +1,16 @@
+{
+  "name": "personal-knowledge-base",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "content": "node scripts/generate-content.mjs",
+    "dev": "npm run content && vitepress dev",
+    "build": "npm run content && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4",
+    "gray-matter": "4.0.3"
+  }
+}
