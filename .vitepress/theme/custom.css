@@ -32,3 +32,8 @@
 .mira-data pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .mira-data table { display: table; width: 100%; margin: 12px 0; }
 @media (max-width: 640px) { .mira-visual { padding: 10px; } .mira-chart { height: 260px; } }
+
+.vp-doc img[src*="/infographics/"] {
+  display: block; max-width: 100%; height: auto; margin: 20px auto;
+  background: #fff; border-radius: 12px; padding: 8px; box-sizing: border-box;
+}

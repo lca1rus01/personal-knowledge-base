@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import matter from 'gray-matter'
+import { renderInfographics } from './render-infographics.mjs'
 
 const root = process.cwd()
 const dest = path.join(root, 'site-content')
@@ -50,8 +51,8 @@ for (const section of sections) {
     const output = path.join(dest, route.slice(1) + '.md')
     if (manifest.some(a => a.route === route)) throw new Error('Duplicate route: ' + route)
     await fs.mkdir(path.dirname(output), { recursive: true })
-    // Preserve original article bytes; only the generated site path changes.
-    await fs.writeFile(output, raw)
+    // Original Markdown is never modified; compile supported infographic blocks in the site copy.
+    await fs.writeFile(output, await renderInfographics(raw, path.join(dest, 'public')))
     const article = { section: section.dir, sectionLabel: section.label, group, title, date, day: day || null, route,
       label: day ? String(day).padStart(2,'0') + ' · ' + title : title }
     manifest.push(article)

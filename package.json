@@ -10,8 +10,10 @@
     "preview": "vitepress preview"
   },
   "devDependencies": {
+    "@antv/infographic": "0.2.20",
     "echarts": "6.1.0",
     "gray-matter": "4.0.3",
+    "lucide-static": "1.98.0",
     "markdown-it-mathjax3": "4.3.2",
     "mermaid": "11.17.2",
     "vitepress": "1.6.4"
