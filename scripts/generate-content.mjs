@@ -29,6 +29,10 @@ const dateString = value => value instanceof Date ? value.toISOString().slice(0,
 const manifest = []
 await fs.rm(dest, { recursive: true, force: true })
 await fs.mkdir(dest, { recursive: true })
+await fs.copyFile(path.join(root, 'examples/visual-demo.md'), path.join(dest, 'visual-demo.md'))
+try {
+  await fs.cp(path.join(root, 'assets'), path.join(dest, 'public/assets'), { recursive: true })
+} catch (error) { if (error.code !== 'ENOENT') throw error }
 for (const section of sections) {
   const byGroup = new Map()
   const files = await walk(path.join(root, section.dir))
@@ -77,7 +81,7 @@ const home = [
   '  - title: 书籍精读', '    details: 社会认知、思维模型与决策实践。', '    link: /reading/',
   '  - title: AI 商业案例', '    details: 真实产品、商业化与独立开发。', '    link: /business-cases/',
   '  - title: 行业商业拆解', '    details: 从真实行业理解商业闭环。', '    link: /industry-research/',
-  '---', '', '<div class="home-articles">', '', '## 最近更新', '',
+  '---', '', '<div class="home-articles">', '', '## 最近更新', '', '[阅读组件示例](/visual-demo.md)', '',
   ...manifest.slice(0, 8).map(a => '- [' + a.title + '](' + a.route + '.md) — ' + a.date + ' · ' + a.group),
   '', '</div>', ''
 ]

@@ -21,3 +21,14 @@
 .home-articles li { margin: 12px 0; }
 .home-articles a { text-decoration: none; }
 @media (max-width: 640px) { .VPDoc .vp-doc { font-size: 15px; } .home-articles { padding: 20px; } }
+
+.mira-visual { margin: 24px 0; padding: 16px; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg); }
+.mira-visual figcaption { font-weight: 650; margin-bottom: 12px; }
+.mira-diagram { overflow-x: auto; text-align: center; }
+.mira-diagram svg { display: block; max-width: 100%; height: auto; margin: auto; }
+.mira-chart { width: 100%; height: 300px; }
+.mira-data { font-size: 13px; color: var(--vp-c-text-2); }
+.mira-data summary { cursor: pointer; }
+.mira-data pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mira-data table { display: table; width: 100%; margin: 12px 0; }
+@media (max-width: 640px) { .mira-visual { padding: 10px; } .mira-chart { height: 260px; } }

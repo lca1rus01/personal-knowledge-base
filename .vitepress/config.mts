@@ -30,6 +30,20 @@ export default defineConfig({
   srcDir: 'site-content',
   outDir: '.vitepress/dist',
   cleanUrls: false,
+  markdown: {
+    math: true,
+    config(md) {
+      const defaultFence = md.renderer.rules.fence!
+      md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+        const token = tokens[idx]
+        const kind = token.info.trim().split(/\s+/)[0]
+        if (kind !== 'mermaid' && kind !== 'chart') return defaultFence(tokens, idx, options, env, self)
+        // Only pass inert encoded text through to the Vue template.
+        const encoded = encodeURIComponent(token.content).replace(/'/g, '%27')
+        return '<MiraVisual kind="' + kind + '" encoded="' + encoded + '" />\n'
+      }
+    }
+  },
   themeConfig: {
     nav: [{ text: '首页', link: '/' }, ...sections.map(s => ({ text: s.label, link: '/' + s.dir + '/' }))],
     sidebar,
